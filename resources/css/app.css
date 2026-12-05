@@ -1,0 +1,55 @@
+@import 'tailwindcss';
+
+@source '../js';
+
+@source not '../../src';
+@source not '../../storage';
+@source not '../../target';
+
+@theme {
+    --font-sans:
+        'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+        'Segoe UI Symbol', 'Noto Color Emoji';
+}
+
+@theme {
+    --color-background: light-dark(#e4d8d6, #201717);
+    --color-foreground: light-dark(#444444, #f7eded);
+    --color-card: light-dark(#fff9f8, #241e1e);
+    --color-card-foreground: light-dark(#444444, #f7eded);
+    --color-primary: light-dark(#a41c1d, #bc7573);
+    --color-primary-foreground: light-dark(#ffffff, #160c0c);
+    --color-muted-foreground: light-dark(#655e5e, #d1b9b7);
+    --color-accent: light-dark(#f3e5e4, #3a2a2a);
+    --color-border: light-dark(#d9cccb, #514444);
+    --color-input: light-dark(#756f6f, #bc7573);
+    --color-ring: light-dark(#a41c1d, #bc7573);
+    --color-destructive: light-dark(#741417, #edaaa7);
+    --color-destructive-foreground: light-dark(#fff9f8, #3b0e10);
+    --color-journal-banner: light-dark(#741417, #673231);
+    --color-journal-banner-foreground: #fdf7f6;
+    --color-journal-header: light-dark(#673231, #412626);
+    --color-journal-header-foreground: #f1dad7;
+    --color-journal-header-hover: light-dark(#793d3c, #563130);
+}
+
+@layer base {
+    :root {
+        color-scheme: light dark;
+    }
+
+    :root[data-theme='light'] {
+        color-scheme: light;
+    }
+
+    :root[data-theme='dark'] {
+        color-scheme: dark;
+    }
+
+    * {
+        @apply border-border;
+    }
+    body {
+        @apply bg-background font-sans text-foreground;
+    }
+}

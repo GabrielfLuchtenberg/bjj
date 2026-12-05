@@ -1,0 +1,18 @@
+services:
+    postgres:
+        image: postgres:18
+        environment:
+            POSTGRES_DB: bjj
+            POSTGRES_USER: bjj
+            POSTGRES_PASSWORD: ${DB_PASSWORD:-postgres}
+        volumes:
+            - db-data:/var/lib/postgresql
+        healthcheck:
+            test: ['CMD', 'pg_isready', '-U', 'bjj', '-d', 'bjj', '-p', '5432']
+            interval: 3s
+            retries: 20
+        ports:
+            - '127.0.0.1:5434:5432'
+
+volumes:
+    db-data:
